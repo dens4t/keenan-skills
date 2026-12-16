@@ -1,0 +1,9 @@
+# Selects
+
+Generated and hybrid cuts start from `shots/selects.json`. `uv run {skill-root}/scripts/footage.py assemble --project {project} --copy-assets` places every shot on lane 0 in shot-list order at its screen `duration`, not the take's length, frame-snapped and end to end, copies the files into the composition's `assets/`, and prints the clips and their HTML (`--help` for the flags).
+
+- **Window**: fast-cut styles generate a model's minimum clip and cut inside it, so choose the `data-media-start` where the action reads best (`--window SHOT=S`). A shot's `selects.notes` gives its usable range; assemble starts there and warns when a window leaves it, because outside it lies the flaw the take was reviewed for. You cannot watch video: `footage.py contact <take> --dest <png>` samples about one frame per second into one sheet to choose from.
+- **Stills**: a shot `previz/quote.json` marks `still` has its board frame as its select; assemble holds it for the shot's `duration`. Give it the shot's `camera` move with `hyperframes`, so it reads as a shot, not a pause.
+- **Missing, cut and rejected**: a shot in `selects.cut` stays out. Assemble exits 1 naming any shot with neither a select nor a cut; route it to `bikin-generate`. A reject whose reason starts `alternate:` (`take-02: alternate: ...`) is a passing take, which assemble lists; you may swap it in, saying so. Other rejects stay out: they were rejected for a reason the user saw.
+- **Native sound**: a take keeps its own sound only where the shot's `dialogue` or `audio_cues` call for it; assemble links it on lane 10 then, and `--sound SHOT=on|off` overrides.
+- **Hybrid**: footage shots (`"source": "footage/source/clip.mp4#t=12.0,18.5"`) come in at that range from `assets/footage/`; conform the clips that need it first, and assemble keeps the conformed file. A generated shot used as a cutaway moves to lane 1 while the A-roll sound continues underneath.

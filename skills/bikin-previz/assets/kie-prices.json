@@ -1,0 +1,5 @@
+{
+  "about": "kie.ai has no price API. quote.py reads a model's price here, under a --prices file. Add one entry per model from its kie.ai page: unit_price in USD per take (credits x usd_per_credit), unit \"video\", and the page and date it came from.",
+  "usd_per_credit": 0.005,
+  "models": {}
+}

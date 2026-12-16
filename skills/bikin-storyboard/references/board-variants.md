@@ -1,0 +1,7 @@
+# Footage, hybrid and music video boards
+
+Paths written into the shot list are relative to `{project}`; paths on an FFmpeg command line are `{project}/`-prefixed, because FFmpeg resolves them from the working directory.
+
+- Footage shots carry `"generate": null` and `"source": "footage/source/clip.mp4#t=12.0,18.5"`, with in and out points from `footage/transcripts/<clip>.json` when transcripts exist. Their frame is optional; a still at the in-point (`ffmpeg -ss <in> -i {project}/footage/source/<clip> -frames:v 1 {project}/board/frames/<shot_id>.png`) makes the board readable.
+- Hybrid boards generate only inserts and B-roll between footage shots, matching the footage's aspect, light and camera feel. Before boarding footage ranges, invoke `bikin-edit` for footage intake only (proxies and local transcripts), which may run before the edit gate opens; a fal transcription is logged under the edit stage, which is not open yet, so use the local engine or board from the clips without transcripts and say the ranges are rough.
+- Music videos are built on the song: ask for the track and a beat or lyric map (timestamps of sections and lines, or BPM and bar count). Cut on that grid, put the section, bar and lyric line in `notes`, and lip-synced lines in `dialogue`. Onset detection belongs to `bikin-edit`. When the song's length differs from `target_seconds`, update it with `production.py set`.

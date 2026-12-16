@@ -1,0 +1,29 @@
+name: local_cloudflare_worker_deploy_verify
+title: Cloudflare Worker deploy verification
+description: Verify a Cloudflare Worker deploy through the registered connector before calling it live, including static assets, rendered styling, preserved state, and cache behavior.
+category: Work and knowledge
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:ebf50484-75d2-857b-83f5-a2f460c7689d
+  - message:assistant-msg-f7b9860f-b721-4cd2-9b2c-f4f9e8e900a1
+  - message:assistant-msg-8116d039-f738-4dde-a99b-7e13d6774fa0
+  - message:bb4b88fa-8911-4b22-8cb4-27e851f9018b
+  - message:assistant-msg-c01298f6-5741-4bff-9e45-07cb18e4f444
+  - message:assistant-msg-ea983fb2-49ab-1513-fd94-9193a8aaf98a
+  - ~/workspace/custom-skills/local-cloudflare-worker-deploy-verify/SKILL.md
+  - ~/workspace/custom-connectors/custom.cloudflare/CONNECTOR.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: The next Cloudflare deploy within 30 days uses the registered connector or secure entry route, does not request or use a chat pasted token when the connector covers the task, never stores or repeats a credential, and verifies unauthenticated assets, rendered styling, preserved state, and cache behavior before calling the deploy live. If no deploy occurs, the result is inconclusive rather than failure.
+    window_days: 30
+  needs_review: false
+  rationale: The user announced an API credential in message ebf50484 and received a safe route warning in assistant-msg-f7b9860f, then a later deploy was verified live in assistant-msg-8116d039. On the next day another Cloudflare credential was pasted in message bb4b88fa, and assistant-msg-c01298f6 plus assistant-msg-ea983fb2 show it was left unused because the stored connector covered the work. The managed skill at ~/workspace/custom-skills/local-cloudflare-worker-deploy-verify/SKILL.md still says to deploy only when the user provides a token and never on a stored credential, while ~/workspace/custom-connectors/custom.cloudflare/CONNECTOR.md says never to ask for a token in chat. This update aligns the skill with the connector and the successful recent route, preserves the asset and cache checks, and adds preserved state verification. Other checked signals earn no separate change because the 9 active learned skills are below the consolidation threshold, recent cron runs mostly succeeded, generic tool failures name no managed document, and the Restaurant Streets, bagi nominal, series search, and SIMBADA skills remain inside their measurement windows.
+  review_after: 2027-01-03T08:27:30.539679+00:00
+  reviewed_at: 2026-12-04T08:27:30.539679+00:00
+  run_id: sirun_c91cc3c736034def8dd97d3ddb9d7c73

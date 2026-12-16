@@ -1,0 +1,222 @@
+{
+  "updated": "2026-10-28",
+  "verify": "Platform limits change often. These were current when written; check the platform's own help page before relying on a limit near its edge (max length, file size, aspect).",
+  "fields": "formats: accepted aspect -> resolutions [w, h], first is the default; preferred: the aspect to convert to when the cut's aspect is not accepted; safe_zone: px kept clear of platform UI on each edge, at the preferred aspect's default resolution; caption_band: y range in px where burned-in captions sit at that resolution; lufs: integrated loudness target; black_start: fail where frame 0 is the feed thumbnail and the swipe decision, warn where a film may open from black; bitrate_mbps: guidance range, not a limit; max_seconds/max_mb: null when the plan or host decides. aliases: loose names qc.py resolves to this key; caption_file: the sidecar caption format the platform takes (srt, vtt) or null when captions are burned in only.",
+  "common": {
+    "video_codec": "h264",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "audio_rate": 48000,
+    "audio_channels": 2,
+    "fps": [23.976, 24, 25, 29.97, 30, 50, 59.94, 60],
+    "true_peak_max": -1.0,
+    "lufs_tolerance": 1.0,
+    "black_min_seconds": 0.5,
+    "freeze_min_seconds": 2.0,
+    "silence_min_seconds": 2.0
+  },
+  "platforms": {
+    "tiktok": {
+      "name": "TikTok",
+      "aliases": ["tik-tok", "tt"],
+      "formats": {
+        "9:16": [[1080, 1920]]
+      },
+      "preferred": "9:16",
+      "min_seconds": 3,
+      "max_seconds": 3600,
+      "max_mb": 4096,
+      "bitrate_mbps": [8, 15],
+      "audio_kbps": 192,
+      "lufs": -14,
+      "black_start": "fail",
+      "safe_zone": { "top": 160, "bottom": 480, "left": 60, "right": 140 },
+      "caption_band": [1150, 1430],
+      "notes": "Uploads up to 60 min on web and app; in-app recording is shorter. Right rail holds like/comment/share; bottom holds caption and handle.",
+      "caption_file": null
+    },
+    "reels": {
+      "name": "Instagram Reels",
+      "aliases": ["instagram", "instagram-reels", "ig", "insta", "ig-reels"],
+      "formats": {
+        "9:16": [[1080, 1920]]
+      },
+      "preferred": "9:16",
+      "min_seconds": 3,
+      "max_seconds": 180,
+      "max_mb": 4096,
+      "bitrate_mbps": [8, 15],
+      "audio_kbps": 192,
+      "lufs": -14,
+      "black_start": "fail",
+      "safe_zone": { "top": 220, "bottom": 560, "left": 64, "right": 130 },
+      "caption_band": [1060, 1350],
+      "notes": "Grid previews crop to 3:4 around the centre. Longer uploads post as regular video, not Reels.",
+      "caption_file": null
+    },
+    "shorts": {
+      "name": "YouTube Shorts",
+      "aliases": ["youtube-shorts", "yt-shorts"],
+      "formats": {
+        "9:16": [[1080, 1920]],
+        "1:1": [[1080, 1080]]
+      },
+      "preferred": "9:16",
+      "min_seconds": 1,
+      "max_seconds": 180,
+      "max_mb": 262144,
+      "bitrate_mbps": [8, 15],
+      "audio_kbps": 192,
+      "lufs": -14,
+      "black_start": "fail",
+      "safe_zone": { "top": 180, "bottom": 520, "left": 64, "right": 150 },
+      "caption_band": [1100, 1390],
+      "notes": "Vertical or square and 3 min or less is classified as a Short; anything longer is a regular video.",
+      "caption_file": null
+    },
+    "youtube": {
+      "name": "YouTube",
+      "aliases": ["yt", "youtube-long"],
+      "formats": {
+        "16:9": [[1920, 1080], [3840, 2160]]
+      },
+      "preferred": "16:9",
+      "min_seconds": 1,
+      "max_seconds": 43200,
+      "max_mb": 262144,
+      "bitrate_mbps": [8, 12],
+      "audio_kbps": 384,
+      "lufs": -14,
+      "black_start": "warn",
+      "safe_zone": { "top": 54, "bottom": 108, "left": 96, "right": 96 },
+      "caption_band": [860, 1000],
+      "notes": "Unverified accounts are limited to 15 min. Wider films (2.39:1) letterbox inside 16:9. Upload SRT captions separately rather than relying on auto-captions. 4K uploads of the same file also pass; youtube-4k sets the 4K target.",
+      "caption_file": "srt"
+    },
+    "youtube-4k": {
+      "name": "YouTube 4K",
+      "aliases": ["yt-4k", "youtube-uhd"],
+      "formats": {
+        "16:9": [[3840, 2160]]
+      },
+      "preferred": "16:9",
+      "min_seconds": 1,
+      "max_seconds": 43200,
+      "max_mb": 262144,
+      "bitrate_mbps": [35, 45],
+      "audio_kbps": 384,
+      "lufs": -14,
+      "black_start": "warn",
+      "safe_zone": { "top": 108, "bottom": 216, "left": 192, "right": 192 },
+      "caption_band": [1720, 2000],
+      "notes": "Bitrate guidance is for 24-30 fps; 50-60 fps wants 53-68 Mbps. Render from a 1920x1080 composition with --resolution landscape-4k.",
+      "caption_file": "srt"
+    },
+    "x": {
+      "name": "X",
+      "aliases": ["twitter", "x-twitter"],
+      "formats": {
+        "16:9": [[1920, 1080]],
+        "1:1": [[1080, 1080]],
+        "9:16": [[1080, 1920]]
+      },
+      "preferred": "16:9",
+      "min_seconds": 1,
+      "max_seconds": 140,
+      "max_mb": 512,
+      "bitrate_mbps": [6, 10],
+      "audio_kbps": 192,
+      "lufs": -14,
+      "black_start": "fail",
+      "safe_zone": { "top": 54, "bottom": 120, "left": 96, "right": 96 },
+      "caption_band": [860, 980],
+      "notes": "140 s and 512 MB are the free-account limits; Premium allows much longer uploads. Autoplays muted, so captions carry the first seconds.",
+      "caption_file": "srt"
+    },
+    "linkedin": {
+      "name": "LinkedIn",
+      "aliases": ["li"],
+      "formats": {
+        "16:9": [[1920, 1080]],
+        "1:1": [[1080, 1080]],
+        "4:5": [[1080, 1350]],
+        "9:16": [[1080, 1920]]
+      },
+      "preferred": "16:9",
+      "min_seconds": 3,
+      "max_seconds": 900,
+      "max_mb": 5120,
+      "bitrate_mbps": [6, 10],
+      "audio_kbps": 192,
+      "lufs": -14,
+      "black_start": "fail",
+      "safe_zone": { "top": 54, "bottom": 108, "left": 96, "right": 96 },
+      "caption_band": [860, 1000],
+      "notes": "Feed autoplays muted; upload an SRT. 15 min from desktop, 10 min from mobile.",
+      "caption_file": "srt"
+    },
+    "facebook": {
+      "name": "Facebook",
+      "aliases": ["fb", "facebook-feed"],
+      "formats": {
+        "16:9": [[1920, 1080]],
+        "1:1": [[1080, 1080]],
+        "4:5": [[1080, 1350]],
+        "9:16": [[1080, 1920]]
+      },
+      "preferred": "4:5",
+      "min_seconds": 1,
+      "max_seconds": 14400,
+      "max_mb": 10240,
+      "bitrate_mbps": [6, 12],
+      "audio_kbps": 192,
+      "lufs": -14,
+      "black_start": "fail",
+      "safe_zone": { "top": 68, "bottom": 200, "left": 54, "right": 54 },
+      "caption_band": [1000, 1150],
+      "notes": "Feed shows 4:5 at most; a 9:16 upload is cropped to 4:5 in feed. Safe zone values are for 1080x1350.",
+      "caption_file": "srt"
+    },
+    "vimeo": {
+      "name": "Vimeo",
+      "aliases": [],
+      "formats": {
+        "16:9": [[1920, 1080], [3840, 2160]]
+      },
+      "preferred": "16:9",
+      "min_seconds": 1,
+      "max_seconds": null,
+      "max_mb": null,
+      "bitrate_mbps": [10, 20],
+      "audio_kbps": 320,
+      "lufs": -16,
+      "black_start": "warn",
+      "safe_zone": { "top": 54, "bottom": 108, "left": 96, "right": 96 },
+      "caption_band": [860, 1000],
+      "notes": "Length and storage depend on the plan. Vimeo does not normalise loudness, so -16 LUFS keeps film dynamics; any aspect plays.",
+      "caption_file": "srt"
+    },
+    "web": {
+      "name": "Web embed",
+      "aliases": ["website", "embed", "site", "web-embed"],
+      "formats": {
+        "16:9": [[1920, 1080], [3840, 2160]],
+        "9:16": [[1080, 1920]],
+        "1:1": [[1080, 1080]],
+        "4:5": [[1080, 1350]]
+      },
+      "preferred": "16:9",
+      "min_seconds": 1,
+      "max_seconds": null,
+      "max_mb": null,
+      "bitrate_mbps": [5, 10],
+      "audio_kbps": 192,
+      "lufs": -16,
+      "black_start": "warn",
+      "safe_zone": { "top": 54, "bottom": 108, "left": 96, "right": 96 },
+      "caption_band": [860, 1000],
+      "notes": "Self-hosted: keep moov-at-front (faststart) for progressive playback; size is a page-weight choice.",
+      "caption_file": "vtt"
+    }
+  }
+}

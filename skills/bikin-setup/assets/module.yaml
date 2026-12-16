@@ -1,0 +1,106 @@
+code: vid
+name: bikinmotion
+description: Gated video production and footage editing — brainstorm → screenplay → style → character bible → storyboard → animatic → shots (coded SVG/HTML motion for free, or generated on fal.ai, kie.ai, your Codex or your assistant's own tool) → edit with CapCut-style effects → platform delivery, rendered with HyperFrames.
+module_version: 0.1.0
+default_selected: false
+
+agents:
+  - code: director
+    name: Juno
+    title: Video Director
+    icon: "🎬"
+    description: Calm, decisive video director and line producer — runs gated AI video productions and footage edits from idea to platform delivery.
+
+module_greeting: |
+  **bikinmotion activated.** Your director and production crew are ready.
+
+  **Start here:**
+  - `bikin-motion` — Juno, your video director: intake, format profile, gate reviews, project status, cost reports. Start here.
+
+  **The stages Juno routes to:**
+  - `bikin-story` — Ideas into a treatment, a screenplay or beat script, and hook options
+  - `bikin-style` — Lock the visual look and the editing style
+  - `bikin-bible` — Character sheets, locations and props that keep shots consistent
+  - `bikin-storyboard` — Shot list and storyboard frames from the script
+  - `bikin-previz` — Timed animatic plus the cost quote you approve before any paid generation ($0 when everything is coded)
+  - `bikin-generate` — Generate shots on fal.ai, kie.ai or your assistant's own tool, compare takes, pick selects; nothing to run for a coded project
+  - `bikin-edit` — Cut generated shots or your own footage: silences, jump cuts, voice, music, sound, grade
+  - `bikin-fx` — CapCut-style effects, captions and motion graphics
+  - `bikin-deliver` — Final renders per platform with technical QC
+
+  **The arc:** Story → Style → Bible → Board → Animatic (cost gate) → Generate → Edit → Deliver. Footage edits jump straight to Style → Edit → Deliver. Free by default: coded SVG/HTML motion, on-device voice, library sound; fal.ai, kie.ai, ElevenLabs, your Codex or your assistant's own tool are a pick in the composer. Talk to Juno first.
+
+# Configuration Variables
+projects_folder:
+  prompt: "Where should video projects be stored?"
+  default: "{project-root}/paw-suites/video"
+  result: "{value}"
+  directories: true
+
+default_budget_usd:
+  prompt: "Default budget cap per project in USD for paid providers (fal.ai, kie.ai, ElevenLabs; Juno proposes it only when a project uses one)?"
+  default: 20
+  type: positive_number
+
+default_profile:
+  prompt: "Default format profile — short-reel, long-form, short-film, animated-story, explainer, music-video, footage-edit, or hybrid-edit?"
+  default: "short-reel"
+  result: "{value}"
+  choices: [short-reel, long-form, short-film, animated-story, explainer, music-video, footage-edit, hybrid-edit]
+
+takes_per_shot:
+  prompt: "How many generated takes per shot by default?"
+  default: 2
+  type: positive_integer
+
+transcription_engine:
+  prompt: "Transcription engine — 'local' (faster-whisper on this machine, free) or 'fal' (fal.ai, paid per minute)?"
+  default: "local"
+  result: "{value}"
+  user_setting: true
+  choices: [local, fal]
+
+matte_engine:
+  prompt: "Background removal engine — 'local' (rembg on this machine, free) or 'fal' (fal.ai, paid per frame)?"
+  default: "local"
+  result: "{value}"
+  user_setting: true
+  choices: [local, fal]
+
+sfx_provider:
+  prompt: "Default sound effects provider — 'local' (media-use's bundled and Openverse sounds, free), 'fal' (ElevenLabs via fal.ai, uses FAL_KEY) or 'elevenlabs' (direct, needs ELEVENLABS_API_KEY)?"
+  default: "local"
+  result: "{value}"
+  user_setting: true
+  choices: [local, fal, elevenlabs]
+
+image_provider:
+  prompt: "Default image provider for style frames, bible and storyboard — 'coded' (SVG and HTML drawn by the assistant, free, no key), 'host' (your AI assistant's own image tool when it has one), 'fal' (fal.ai, paid per image), 'kie' (kie.ai, credits per image), 'codex-cli' (your Codex CLI account) or 'bikinmotion' (your bikinmotion image credits, no key)?"
+  default: "coded"
+  result: "{value}"
+  user_setting: true
+  choices: [coded, host, fal, kie, codex-cli, bikinmotion]
+
+video_provider:
+  prompt: "Default video provider for the shots — 'coded' (SVG/HTML/three.js motion built in HyperFrames, free), 'host' (your assistant's own video tool when it has one), 'fal' (fal.ai, paid per second) or 'kie' (kie.ai, credits per clip)?"
+  default: "coded"
+  result: "{value}"
+  user_setting: true
+  choices: [coded, host, fal, kie]
+
+voice_provider:
+  prompt: "Default voice provider — 'local' (npx hyperframes tts on this machine, free), 'host' (your assistant's own speech tool), 'fal' (TTS models on fal.ai) or 'elevenlabs' (direct, needs ELEVENLABS_API_KEY)?"
+  default: "local"
+  result: "{value}"
+  user_setting: true
+  choices: [local, host, fal, elevenlabs]
+
+codex_path:
+  prompt: "Path to the codex executable (leave empty to search $CODEX_PATH, PATH and the Codex app folder)?"
+  default: ""
+  user_setting: true
+
+communication_language:
+  prompt: "Language for agent responses?"
+  default: "English"
+  user_setting: true

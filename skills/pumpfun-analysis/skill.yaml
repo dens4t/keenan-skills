@@ -1,0 +1,10 @@
+name: local_pumpfun_analysis
+title: Local pumpfun analysis
+description: 'Analisa coin potential di pump.fun (Solana): scan coin baru, cek momentum/volume, security via RugCheck, lalu skor 0-100 dengan verdict. Trigger: ''analisa coin pump.fun'', ''cari coin potential'', ''scan memecoin'', ''coin baru pump.fun''.'
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  needs_review: true

@@ -1,0 +1,27 @@
+name: local_series_search
+title: Series Search
+description: Search for TV series updates, latest releases, new episodes, release schedules, and synopses.
+category: Media
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  status: active
+  needs_review: false
+  evidence_handles:
+  - message:aa6e04f1
+  - message:9fc255df
+  - message:53ec4b87
+  - message:c36192b8
+  - message:eba0a5d3
+  - ~/workspace/custom-skills/local-series-search/SKILL.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: The next series update request is answered from search and the listed sources with no pahe lookup attempt, and the next pahe film-pack request gets one plain refusal with an offered alternative instead of repeated identical refusals; if no series or pahe request arrives in 30 days, inconclusive rather than failure.
+    window_days: 30
+  rationale: 'On 20 Nov 2026 the user asked five times to check pahe.ph film packs and what films were on pahe that day, and the assistant answered each time with the same refusal and no alternative, then asked what cek nomor satu meant. The managed skill local_series_search still directs the agent to open pahe.ink for series releases, so the next similar lookup follows a source the system will not check. This update removes pahe.ink and pahe.ph as sources, routes series and anime lookups through search plus listed sources, and gives a one-sentence refusal with an offered alternative for pahe film requests. Other window signals were checked and earn no proposal: the Restaurant Streets grind and SIMBADA skills were updated in earlier runs and remain inside their measurement windows, the eRK voice and Warung Life bypass cases are already covered by the alignment prior, the 120 tool failures carry no error detail naming a managed skill, and the 9 active learned skills are below the 10-skill consolidation threshold.'
+  review_after: 2026-12-21T08:19:19.691927+00:00
+  reviewed_at: 2026-11-21T08:19:19.691927+00:00
+  run_id: sirun_38356f3dc2404f0195fb16c6f71a80ce

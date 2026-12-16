@@ -1,0 +1,27 @@
+name: local_bagi_nominal
+title: Bagi Nominal
+description: 'Bagi nominal rupiah menjadi beberapa bagian acak mengikuti aturan pengguna. Trigger: /bagi 840000 misalnya /bagi 840.000 atau bagi 5.640.000.'
+category: Finance
+include_in_prompt: true
+availability:
+  confidential_vm: true
+  needs_speech: false
+skill_improvement:
+  managed: true
+  status: active
+  needs_review: false
+  evidence_handles:
+  - message:48723beb
+  - message:0b4d83c5
+  - message:3f563d06
+  - message:6e0f7010
+  - ~/workspace/custom-skills/local-bagi-nominal/bin/bagi.py
+  - ~/workspace/custom-skills/local-bagi-nominal/SKILL.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: The next /bagi request whose smallest-count average is above Rp450.000 is answered with a wider-spread split or a part-count question, with parts summing exactly to the total, each part under Rp500.000 and a multiple of 100; if no such request arrives within 30 days, the result is inconclusive rather than a failure.
+    window_days: 30
+  rationale: 'On 24 Nov 2026 the user asked to split Rp6.480.000 (message 48723beb). The assistant reported the script stuck because the average was Rp498.462, close to the Rp500.000 ceiling, and split it by hand into 13 parts clustered at Rp497.800 to Rp499.100 (message 0b4d83c5). The user then asked for a random wider split (message 3f563d06) and the assistant gave 20 parts from Rp125.300 to Rp496.100 totalling exactly Rp6.480.000 (message 6e0f7010). The managed skill local_bagi_nominal (inventory revision a4ee0f648e7db3b6f223fa5198144ab9cee63eb9b74e745a3d9309bfa82ca7b9) still mandates the smallest count, and bin/bagi.py sets that count with ceil of total divided by 499999 and a lower bound of the average minus Rp30.000, so a near-ceiling average forces a narrow band and can exhaust the 200 tries even for a multiple of 100. This update adds a wider-spread rule above an average of Rp450.000 and a hand-split fallback for that script failure. Other window signals earn no proposal: the Restaurant Streets grind skill is inside its measurement window to 2026-12-20 and its runs succeeded, the 9 learned skills are below the 10-skill consolidation threshold, and the 107 tool failures and recurring memory failures carry no detail naming a managed skill or connector.'
+  review_after: 2026-12-24T08:32:27.069398+00:00
+  reviewed_at: 2026-11-24T08:32:27.069398+00:00
+  run_id: sirun_abc84fc50df94c3ebc88a90ebc39a13c
